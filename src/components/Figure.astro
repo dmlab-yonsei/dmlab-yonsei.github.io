@@ -1,9 +1,11 @@
 ---
 // Still image with a caption; click opens the full-size file in a new tab.
+// `name` is a bare name ("cup-shapes") or a path from the CMS ("/media/cup-shapes.jpg").
 import { u } from '../lib/url';
+import { mediaPath } from '../lib/media';
 interface Props { name: string; alt: string; caption?: string }
 const { name, alt, caption } = Astro.props;
-const src = u(`media/${name}.jpg`);
+const src = u(mediaPath(name, 'jpg'));
 ---
 <figure class="fig">
   <a href={src} target="_blank" rel="noopener"><img src={src} alt={alt} loading="lazy" decoding="async" /></a>

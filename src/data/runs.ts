@@ -1,16 +1,5 @@
-// ES runs in the MS-Human-700 eating scene (from the implementation report, Dec 1–4, 2026).
-// status: 0 = no success, 1 = reached the mouth sphere, 2 = success
-export const runs: { id: string; change: string; gens: string; time?: string; result: string; status: 0 | 1 | 2 }[] = [
-  { id: '01', change: 'First run, old spoon collider', gens: '95', result: 'Threw the spoon; not used as a result', status: 0 },
-  { id: '02', change: 'Fine collider, jaw open 35°, give-up rule', gens: '186', time: '1.9 h', result: 'Stopped 2.8 cm in front of the mouth', status: 0 },
-  { id: '03', change: 'Proximity reward set to 0', gens: '200', result: 'Converged to spilling within 5 steps', status: 0 },
-  { id: '04', change: 'Penalty for remaining time', gens: '171', result: 'Stalled again at 2.6 cm', status: 0 },
-  { id: '05', change: 'Unity mouth check, head contact reverted', gens: '141', result: 'Never reached the mouth sphere, 4.5 cm', status: 0 },
-  { id: '06', change: 'Left arm removed (137 muscles), seed 1', gens: '200', result: 'Converged to spilling again', status: 0 },
-  { id: '07', change: 'Retreat penalty only near the mouth', gens: '200', result: 'Converged to spilling again', status: 0 },
-  { id: '08–09', change: 'Bonus for keeping beads, net approach reward', gens: '500', time: '5.2 h', result: '4.2 cm beside the jaw, touched the mouth sphere once', status: 1 },
-  { id: '10', change: 'Grip 3.2 cm from handle end, success depth 0.5', gens: '800', time: '11.0 h', result: 'Entered the mouth sphere, max depth 0.35', status: 1 },
-  { id: '11', change: 'Population 128, noise 0.2', gens: '421', time: 'stopped', result: 'Same under-jaw pose, 5.4 cm', status: 0 },
-  { id: '12', change: 'Frontal weight 2 on approach distance', gens: '800', time: '6.6 h', result: '14,498 successes; head bowed to reach', status: 2 },
-  { id: '13', change: 'Run 12 plus head-bow penalty', gens: '800', time: '8.3 h', result: '1,306 successes; arm raised instead', status: 2 },
-];
+// ES runs in the MS-Human-700 eating scene. Edited in src/content/runs.json (Pages CMS: "실험 Run 기록").
+// status: "0" = no success, "1" = reached the mouth sphere, "2" = success
+import raw from '../content/runs.json';
+
+export const runs = raw.map((r) => ({ ...r, status: Number(r.status) as 0 | 1 | 2 }));

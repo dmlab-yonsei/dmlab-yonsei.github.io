@@ -1,44 +1,22 @@
 ---
+// Entries are Markdown files in src/content/history/ (Pages CMS: "Project History 항목"),
+// sorted newest first by sortDate. The two tables live in src/content/history-page.json.
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RunStrip from '../components/RunStrip.astro';
 import Video from '../components/Video.astro';
 import Figure from '../components/Figure.astro';
+import { rich } from '../lib/rich';
+import page from '../content/history-page.json';
 
-// Newest first. stage: 1 | 2 | 3. Grey text is placeholder.
-// kind picks the extra content block rendered under the title.
-const events = [
-  { stage: 3, date: 'Dec 2026', title: 'Run 19: neck and wrist angles', note: 'Short note on what run 19 changed and what the comparison shows.', figs: [{ name: 'es19-angles', alt: 'Five plots of neck and wrist joint angles over 0.55 s for two policies, with dotted joint limits', caption: 'Final mean policy (blue) vs generation 420 candidate (red); dotted lines are joint limits' }], figW: 440, ph: true },
-  { stage: 3, date: 'Dec 4, 2026', title: 'Runs 12 and 13: first successes', kind: 'compare' },
-  { stage: 3, date: 'Dec 1–4, 2026', title: 'MS-Human-700 eating scene, ES runs 01–13', kind: 'runs' },
-  { stage: 3, date: 'Dec 2026', title: 'Changing the grip', note: 'With a fist grip the spoon tip pointed at the middle of the body, so reaching the mouth meant tilting the head back. Joint-angle optimization compared grip angles of 30–90° and grip points 1.6–4.9 cm from the handle end; 30° at 3.2 cm worked best and is used from run 10 on.', figs: [{ name: 'grip-side', alt: 'Skeletal hand holding a ladle-like spoon, side view', caption: 'Side' }, { name: 'grip-top', alt: 'Skeletal hand holding a spoon with four yellow beads, top view', caption: 'Top, four beads in the bowl' }], figW: 640 },
-  { stage: 3, date: 'Nov–Dec 2026', title: 'Choosing a neck model', kind: 'neck' },
-  { stage: 2, date: 'Dec 2026', title: 'Ladle design and pouring policy', note: 'Short note on what changed in this run and what was learned.', videos: ['ladle-plot-2', 'ladle-plot-3'], ph: true },
-  { stage: 3, date: 'Nov 26, 2026', title: 'Plan C, stage 1: arm model', note: 'Short note on this milestone.', ph: true },
-  { stage: 1, date: 'Month 2026', title: 'Cycloid ramp, 2D and 3D', note: 'Short note on this milestone.', ph: true },
-];
-
-const compare = [
-  ['Successful candidates (of 51,200)', '14,498', '1,306'],
-  ['Mean policy first succeeds', 'gen 450', 'gen 680'],
-  ['Time to success, beads kept', '0.8 s, 4/4', '1.2 s, 3/4'],
-  ['Arm elevation', '0.66 (barely raised)', '1.38'],
-  ['Neck flexion', '−0.50 (bowed, at limit)', '+0.50 (tilted back, at limit)'],
-  ['Way in', 'From below, bowl tip first', 'From above, toward the upper teeth'],
-];
-
-const neck = [
-  ['MS-Human-700 (2024)', 'MoBL-ARMS arm, 54 neck muscles, one 3-axis joint at T1', 'Chosen'],
-  ['HYOID / Neck6D (2018)', '72 muscles, 6 DoF, validated; no arm', 'Fallback'],
-  ['MASI (2017)', '78 neck muscles; arms driven by torque', 'Excluded'],
-  ['Full Body Model (2016)', 'Both arms, but no neck muscles', 'Excluded'],
-  ['MyoSuite', 'Head with 2 axes, no neck muscles', 'Excluded'],
-  ['AnyBody', 'Commercial, cannot convert to MuJoCo', 'Excluded'],
-];
+const entries = (await getCollection('history')).sort((a, b) => b.data.sortDate.getTime() - a.data.sortDate.getTime());
+const events = await Promise.all(entries.map(async (e) => ({ ...e.data, Body: (await render(e)).Content })));
+const [colA, colB] = page.compareColumns;
 ---
 <Base title="Project History" current="history">
   <section class="wrap phead">
     <h2>Project History</h2>
-    <p class="ph">A running log of experiments, newest first.</p>
+    {page.intro.text && <p class:list={[{ ph: page.intro.placeholder }]} set:html={rich(page.intro.text)} />}
     <div class="chips" id="hchips">
       <button class="chip" data-h="all" aria-pressed="true">All</button>
       <button class="chip" data-h="1" aria-pressed="false">Stage 1</button>
@@ -52,45 +30,38 @@ const neck = [
         <time>{e.date}</time>
         <div>
           <h3>{e.title}</h3>
-          {e.kind === 'runs' && (
+          <div class:list={['md', { ph: e.placeholder }]}><e.Body /></div>
+          {e.special === 'runs' && <RunStrip />}
+          {e.special === 'compare' && (
             <Fragment>
-              <p>Upper body with 220 muscles (137 after removing the left arm). Pick a run to see what changed and what happened.</p>
-              <RunStrip />
-            </Fragment>
-          )}
-          {e.kind === 'compare' && (
-            <Fragment>
-              <p>Run 12 weighted the approach distance toward the front of the mouth and found the first successes, but by bowing the head to its limit. Run 13 added a penalty for bowing: far fewer successes, but the arm now rises the way the joint-angle optimum does.</p>
               <div class="split">
-                <div class="tbl" role="region" aria-label="Run 12 vs run 13" tabindex="0">
+                <div class="tbl" role="region" aria-label={`${colA.title} vs ${colB.title}`} tabindex="0">
                   <table>
-                    <thead><tr><th></th><th>Run 12<br /><span>frontal approach</span></th><th>Run 13<br /><span>+ head-bow penalty</span></th></tr></thead>
-                    <tbody>{compare.map((r) => <tr><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+                    <thead><tr><th></th><th>{colA.title}<br /><span>{colA.subtitle}</span></th><th>{colB.title}<br /><span>{colB.subtitle}</span></th></tr></thead>
+                    <tbody>{page.compareRows.map((r) => <tr><th>{r.label}</th><td>{r.left}</td><td>{r.right}</td></tr>)}</tbody>
                   </table>
                 </div>
-                <div class="clip">
-                  <Video name="ms13-front" label="Run 13 final mean policy, front view" />
-                  <small>Run 13, final mean policy (g800), front</small>
-                </div>
+                {page.compareVideo && (
+                  <div class="clip">
+                    <Video name={page.compareVideo} label={page.compareVideoLabel} />
+                    {page.compareCaption && <small>{page.compareCaption}</small>}
+                  </div>
+                )}
               </div>
-              <p class="note">Next: the neck in run 13 hits the opposite limit, since tilting back is not penalized.</p>
+              {page.compareNote && <p class="note" set:html={rich(page.compareNote)} />}
             </Fragment>
           )}
-          {e.kind === 'neck' && (
-            <Fragment>
-              <p>The User-in-the-Box arm has no neck, so the head cannot move toward the spoon. No public model validates arm and neck muscles together; MS-Human-700 keeps the same arm and adds a muscle-driven neck.</p>
-              <ul class="neck">
-                {neck.map((n) => <li><b>{n[0]}</b><span>{n[1]}</span><em class={n[2] === 'Chosen' ? 'on' : ''}>{n[2]}</em></li>)}
-              </ul>
-            </Fragment>
+          {e.special === 'neck' && (
+            <ul class="neck">
+              {page.neckModels.map((n) => <li><b>{n.model}</b><span>{n.detail}</span><em class={n.decision === 'Chosen' ? 'on' : ''}>{n.decision}</em></li>)}
+            </ul>
           )}
-          {e.note && <p class={e.ph ? 'ph' : ''}>{e.note}</p>}
-          {e.figs && (
-            <div class="vids" style={e.figW ? `max-width:${e.figW}px` : undefined}>
-              {e.figs.map((f) => <Figure name={f.name} alt={f.alt} caption={f.caption} />)}
+          {e.figures && e.figures.length > 0 && (
+            <div class="vids" style={e.figuresWidth ? `max-width:${e.figuresWidth}px` : undefined}>
+              {e.figures.map((f) => <Figure name={f.image} alt={f.alt} caption={f.caption || undefined} />)}
             </div>
           )}
-          {e.videos && (
+          {e.videos && e.videos.length > 0 && (
             <div class="vids">
               {e.videos.map((v) => <Video name={v} label={e.title} />)}
             </div>
@@ -107,6 +78,9 @@ const neck = [
   .ev time { color: #fff; font: 500 15px var(--display); }
   .ev h3 { font-size: 22px; margin-bottom: 8px; }
   .ev p { max-width: 72ch; }
+  .md :global(p) { max-width: 72ch; margin: 0 0 12px; }
+  .md :global(p:last-child) { margin-bottom: 0; }
+  .md :global(a) { color: inherit; text-underline-offset: 4px; }
   .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
   .vids :global(video) { border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; background: #000; width: 100%; }
   .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin-top: 18px; align-items: start; }

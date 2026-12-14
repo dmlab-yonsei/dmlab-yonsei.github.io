@@ -30,8 +30,8 @@ import { u } from '../lib/url';
     {members.map((p, i) => (
       <div class="person">
         <div class="av">{p.photo ? <img src={u(p.photo)} alt={p.name} /> : String.fromCharCode(65 + i)}</div>
-        <b class="ph">{p.name}</b>
-        <span class="ph">{p.role}</span>
+        <b class:list={[{ ph: p.placeholder }]}>{p.name}</b>
+        <span class:list={[{ ph: p.placeholder }]}>{p.role}</span>
       </div>
     ))}
   </section>

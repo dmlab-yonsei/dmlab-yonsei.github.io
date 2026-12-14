@@ -1,69 +1,47 @@
 ---
+// Panels come from src/content/overview.json (Pages CMS: "Project Overview 페이지").
+// Panels alternate sides automatically. `visual` picks what sits beside the text.
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import Illustration from '../components/Illustration.astro';
 import Video from '../components/Video.astro';
 import Figure from '../components/Figure.astro';
+import { rich } from '../lib/rich';
+import overview from '../content/overview.json';
+type Kind = 'race' | 'pour' | 'arm';
 ---
 <Base title="Project Overview" current="overview">
   <section class="wrap phead">
     <h2>Project Overview</h2>
-    <p class="ph">One or two sentences that frame the whole project. Grey text is placeholder throughout.</p>
+    {overview.intro.text && <p class:list={[{ ph: overview.intro.placeholder }]} set:html={rich(overview.intro.text)} />}
   </section>
   <section class="wrap body">
-    <Panel id="stage-1">
-      <span class="lab">Stage 1</span>
-      <h3>Optimization toward a known solution</h3>
-      <p class="ph">Describe the known-answer test: what is optimized, how the shape is represented, and why convergence to the cycloid validates the method.</p>
-      <Illustration slot="visual" kind="race" />
-    </Panel>
-    <Panel flip id="stage-2">
-      <span class="lab">Stage 2</span>
-      <h3>Joint optimization of form and action</h3>
-      <p class="ph">Describe the particle simulations: objects, tasks, how the agent edits the shape and how the score is defined.</p>
-      <Video slot="visual" name="ladle-stir" label="Ladle stirring simulation" />
-    </Panel>
-    <Panel>
-      <span class="lab">Stage 2 · Cup</span>
-      <h3>Cup shape and pour angle, learned together</h3>
-      <p>A cup pours particles into a fixed receiver. Its profile and beak are design variables; the tilt angle is the behavior. Share of particles that land in the receiver:</p>
-      <ul class="arrows">
-        <li>Start design: 36.8%</li>
-        <li>Behavior only (tilt 121.7°): 99.1%</li>
-        <li>Design only: 95.2%</li>
-        <li>Joint, best case (tilt 116.8°): 100%</li>
-      </ul>
-      <Figure slot="visual" name="cup-shapes" alt="Four cup shapes in 3D and tilted side views: start design, behavior only, design only, joint" caption="Cup shapes redrawn from the learned parameters: (a) start, (b) behavior only, (c) design only, (d) joint, best case" />
-      <div slot="after" class="white">
-        <Video name="cup-pour" label="Joint learning of cup design and pour angle with the receiver moved 1.0 farther: cup shape, pouring pose and learning curves" />
-      </div>
-    </Panel>
-    <Panel flip>
-      <span class="lab">Finding</span>
-      <h3>Representation matters</h3>
-      <p class="ph">Explain why the shape representation changed and what that did to learning.</p>
-      <div slot="visual" class="duo">
-        <Video name="ladle-blender" label="Ladle simulation in Blender" />
-        <Video name="ladle-plot-1" label="Ladle design and pouring policy learning plots" />
-      </div>
-    </Panel>
-    <Panel id="stage-3">
-      <span class="lab">Stage 3</span>
-      <h3>Co-design with a human model</h3>
-      <p class="ph">Describe the simulated arm, what is optimized jointly, and the key result.</p>
-      <Video slot="visual" name="spoon-pair" label="Spoon design comparison" />
-    </Panel>
-    <Panel flip>
-      <span class="lab">Ongoing</span>
-      <h3>MS-Human-700 upper body</h3>
-      <ul class="arrows">
-        <li>Arm: MoBL-ARMS, same muscle forces as User-in-the-Box</li>
-        <li>Neck and trunk: Bruno 2015, 54 neck muscles</li>
-        <li>Fatigue: 3CC-r added in the environment code</li>
-        <li>Task: four 5 mm beads on a 19 cm, 30 g spoon, into a mouth open 35°</li>
-      </ul>
-      <Figure slot="visual" name="success-poses" alt="Skeleton holding a spoon at its open mouth, seen from the front, the side, close up and with head colliders" caption="Success pose found by joint-angle optimization: front, side, close-up, colliders" />
-    </Panel>
+    {overview.panels.map((p, i) => (
+      <Panel flip={i % 2 === 1} id={p.anchor || undefined}>
+        <span class="lab">{p.label}</span>
+        <h3>{p.title}</h3>
+        {p.text.text && <p class:list={[{ ph: p.text.placeholder }]} set:html={rich(p.text.text)} />}
+        {p.bullets.length > 0 && (
+          <ul class="arrows">
+            {p.bullets.map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
+          </ul>
+        )}
+        {p.visual === 'illustration' && <Illustration slot="visual" kind={p.illustration as Kind} />}
+        {p.visual === 'video' && p.video && <Video slot="visual" name={p.video} label={p.videoLabel || p.title} />}
+        {p.visual === 'two-videos' && (
+          <div slot="visual" class="duo">
+            {p.video && <Video name={p.video} label={p.videoLabel || p.title} />}
+            {p.video2 && <Video name={p.video2} label={p.video2Label || p.title} />}
+          </div>
+        )}
+        {p.visual === 'image' && p.image && <Figure slot="visual" name={p.image} alt={p.imageAlt} caption={p.imageCaption || undefined} />}
+        {p.afterVideo && (
+          <div slot="after" class="white">
+            <Video name={p.afterVideo} label={p.afterVideoLabel || p.title} />
+          </div>
+        )}
+      </Panel>
+    ))}
   </section>
 </Base>
 

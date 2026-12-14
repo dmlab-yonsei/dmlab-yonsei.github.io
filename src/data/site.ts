@@ -1,11 +1,7 @@
-// Site-wide settings. Grey text on the site marks placeholder copy: replace it here.
-export const lab = {
-  name: 'Digital Media Lab',
-  university: 'Yonsei University',
-  department: 'Department of Integrated Design',
-  address: 'Department of Integrated Design, Yonsei University, Seoul', // placeholder
-  email: 'name@yonsei.ac.kr',            // placeholder
-};
+// Site-wide settings. Lab details are edited in src/content/site.json (Pages CMS: "연구실 정보").
+import site from '../content/site.json';
+
+export const lab = site;
 
 export const nav = [
   { key: 'home', label: 'Home', href: '/' },

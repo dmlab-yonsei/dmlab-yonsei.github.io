@@ -6,9 +6,9 @@ import { lab } from '../data/site';
   <section class="wrap phead"><h2>Contact Us</h2></section>
   <section class="wrap contact">
     <dl>
-      <div><dt>Lab</dt><dd class="ph">{lab.name}</dd></div>
-      <div><dt>Address</dt><dd class="ph">{lab.address}</dd></div>
-      <div><dt>Email</dt><dd><a class="ph" href={`mailto:${lab.email}`}>{lab.email}</a></dd></div>
+      <div><dt>Lab</dt><dd>{lab.name}</dd></div>
+      <div><dt>Address</dt><dd class:list={[{ ph: lab.addressPlaceholder }]}>{lab.address}</dd></div>
+      <div><dt>Email</dt><dd><a class:list={[{ ph: lab.emailPlaceholder }]} href={`mailto:${lab.email}`}>{lab.email}</a></dd></div>
     </dl>
     <!-- No server on GitHub Pages: this form opens the visitor's mail app.
          To collect messages instead, point action at a form service such as Formspree. -->

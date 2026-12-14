@@ -1,0 +1,52 @@
+{
+  "heroTitle": "What if an object's [[shape]] and the ((motion)) that uses it were designed together?",
+  "heroText": { "text": "One line on what the lab does: co-designing the form of everyday objects together with the human motion that uses them.", "placeholder": true },
+  "reels": [
+    { "video": "/media/ladle-scoop.mp4", "label": "Ladle shape and scooping motion learned together in simulation", "caption": "Ladle shape and scooping motion, learned together", "whiteBackground": false },
+    { "video": "/media/ladle-plot-1.mp4", "label": "Joint learning of ladle design and pouring policy: design, pouring pose and learning curves", "caption": "Ladle design and pouring policy, learning in progress", "whiteBackground": true }
+  ],
+  "introHeading": "Form Follows Motion",
+  "introParagraphs": [
+    { "text": "**Form Follows Motion** studies how an object's shape and the motion that uses it can be searched together, from problems with known answers to a muscle-driven human model.", "placeholder": true },
+    { "text": "Second paragraph: who runs the project, where, and with which partners.", "placeholder": true }
+  ],
+  "introButton": "Our research",
+  "stages": [
+    {
+      "label": "Stage 1",
+      "title": "Optimization toward a known solution",
+      "text": { "text": "The ramp profile is optimized for the fastest descent; a valid method should converge to the cycloid.", "placeholder": true },
+      "bullets": [],
+      "illustration": "race",
+      "link": "/overview/#stage-1"
+    },
+    {
+      "label": "Stage 2",
+      "title": "Joint optimization of form and action",
+      "text": { "text": "", "placeholder": false },
+      "bullets": [
+        { "text": "Pouring with cups and beakers", "placeholder": false },
+        { "text": "Scooping with ladles", "placeholder": false },
+        { "text": "Carrying and stirring", "placeholder": false },
+        { "text": "Fourth task or method", "placeholder": true }
+      ],
+      "illustration": "pour",
+      "link": "/overview/#stage-2"
+    },
+    {
+      "label": "Stage 3",
+      "title": "Co-design with a human model",
+      "text": { "text": "A simulated human arm operates the object while its geometry evolves; form and motion converge as coupled pairs.", "placeholder": true },
+      "bullets": [],
+      "illustration": "arm",
+      "link": "/overview/#stage-3"
+    }
+  ],
+  "nowLabel": "Now",
+  "nowHeading": "Muscle-driven upper body",
+  "nowText": "The arm and neck now run on MS-Human-700 in MuJoCo: 220 muscles across both arms, the neck and the shoulder blades, eating with a 19 cm spoon. Run 12 found the first successes by bowing the head; run 13 penalized that, and the arm learned to lift the spoon instead.",
+  "nowButton": "See the run log",
+  "nowVideo": "/media/ms13-front.mp4",
+  "nowVideoLabel": "Run 13 final policy: the muscle-driven arm brings the spoon to the mouth",
+  "nowCaption": "Run 13, final policy: arm raised, spoon into the mouth in 1.2 s"
+}

@@ -1,13 +1,17 @@
 ---
 // Muted looping clip that plays while on screen and opens large on click.
+// `name` is a bare name ("cup-pour") or a path from the CMS ("/media/cup-pour.mp4").
 import { u } from '../lib/url';
+import { mediaPath, posterFor } from '../lib/media';
 interface Props { name: string; label: string; autoplay?: boolean }
 const { name, label, autoplay = false } = Astro.props;
-const src = u(`media/${name}.mp4`);
+const file = mediaPath(name, 'mp4');
+const src = u(file);
+const poster = posterFor(file);
 ---
 <video
   src={src}
-  poster={u(`media/${name}.jpg`)}
+  poster={poster ? u(poster) : undefined}
   muted
   loop
   playsinline

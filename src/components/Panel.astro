@@ -2,11 +2,13 @@
 // Bordered panel: text on one side, a visual on the other. `flip` puts the visual first.
 interface Props { flip?: boolean; id?: string }
 const { flip = false, id } = Astro.props;
+// Rendered first so an empty slot (e.g. a CMS field left blank) adds no block.
+const after = Astro.slots.has('after') ? (await Astro.slots.render('after')).trim() : '';
 ---
 <article class:list={['panel', { flip }]} id={id}>
   <div class="t"><slot /></div>
   <div class="vis"><slot name="visual" /></div>
-  {Astro.slots.has('after') && <div class="after"><slot name="after" /></div>}
+  {after && <div class="after" set:html={after} />}
 </article>
 
 <style is:global>

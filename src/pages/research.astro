@@ -1,20 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects, experiments } from '../data/research';
+import { page, projects, experiments } from '../data/research';
 import { u } from '../lib/url';
-const img = (n: string) => u(`media/research/${n}.jpg`);
 ---
 <Base title="Research" current="research" theme="light">
   <section class="wrap hero">
     <span class="kicker">Research</span>
-    <h1>We design everyday objects together with the human motions that use them</h1>
+    <h1>{page.title}</h1>
   </section>
 
   <section class="wrap sec">
     <div class="sec-head">
       <div>
         <h2>Projects</h2>
-        <p class="sub">Three stages, from a curve with a known answer to a muscle-driven human body.</p>
+        <p class="sub">{page.projectsSubtitle}</p>
       </div>
       <a class="pill" href={u('/overview/')}>View overview</a>
     </div>
@@ -24,10 +23,10 @@ const img = (n: string) => u(`media/research/${n}.jpg`);
     <div class="rail" id="rail" tabindex="0">
       {projects.map((p) => (
         <article class="card">
-          <a class="media" href={u(p.href)} tabindex="-1" aria-hidden="true">
-            <img src={img(p.image)} alt="" loading="lazy" />
+          <a class="media" href={u(p.link)} tabindex="-1" aria-hidden="true">
+            <img src={u(p.image)} alt="" loading="lazy" />
           </a>
-          <h3><a href={u(p.href)}>{p.title}</a></h3>
+          <h3><a href={u(p.link)}>{p.title}</a></h3>
           <p>{p.text}</p>
           <span class="meta">{p.stage}</span>
         </article>
@@ -50,10 +49,10 @@ const img = (n: string) => u(`media/research/${n}.jpg`);
       {experiments.map((e) => (
         <li>
           <div class="txt">
-            <h3><a href={u(e.href)}>{e.title}</a></h3>
-            <div class="meta"><span>{e.date}</span><span>{e.stage}</span><a href={u(e.href)} tabindex="-1" aria-hidden="true">Learn more ›</a></div>
+            <h3><a href={u(e.link)}>{e.title}</a></h3>
+            <div class="meta"><span>{e.date}</span><span>{e.stage}</span><a href={u(e.link)} tabindex="-1" aria-hidden="true">Learn more ›</a></div>
           </div>
-          <img class="sq" src={img(e.image)} alt="" loading="lazy" />
+          <img class="sq" src={u(e.image)} alt="" loading="lazy" />
         </li>
       ))}
     </ul>

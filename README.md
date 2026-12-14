@@ -14,16 +14,26 @@ npm run build      # outputs the finished site to dist/
 
 ## Where to edit
 
-| What | File |
-|---|---|
-| Lab name, address, email, menu | `src/data/site.ts` |
-| People | `src/data/people.ts` (photos go in `public/media/people/`) |
-| ES run log (history page) | `src/data/runs.ts` |
-| Page text | `src/pages/*.astro` |
-| Colours and fonts | `src/styles/global.css` |
-| Videos and posters | `public/media/` (`name.mp4` + `name.jpg`, used as `<Video name="name" />`) |
+Content is edited in **Pages CMS** (https://app.pagescms.org): sign in, open this repository, and use the forms.
+Every save is a commit to `main`, and the site rebuilds in about 1–2 minutes. The form setup lives in `.pages.yml`.
 
-Grey text on the site (`class="ph"`) is placeholder copy. Search for `class="ph"` to find everything still to write.
+| What | File (Pages CMS menu) |
+|---|---|
+| Project History entries | `src/content/history/*.md` (Project History 항목) |
+| ES run log | `src/content/runs.json` (실험 Run 기록) |
+| Home page text and videos | `src/content/home.json` (Home 페이지) |
+| People | `src/content/people.json` (팀원) |
+| Research page cards | `src/content/research.json` (Research 페이지) |
+| Project Overview panels | `src/content/overview.json` (Project Overview 페이지) |
+| History tables and intro | `src/content/history-page.json` (Project History 표·소개) |
+| Lab name, address, email | `src/content/site.json` (연구실 정보) |
+| Menu | `src/data/site.ts` |
+| Layout, colours, fonts, animations | `src/pages/*.astro`, `src/components/`, `src/styles/global.css` |
+
+Uploaded images and videos go to `public/media/`. A video `name.mp4` uses `name.jpg` as its poster if that file exists.
+
+Text fields accept `**bold**`, `[[orange]]`, `((green))` and `[link](https://...)`.
+Text marked "임시 문구" (placeholder) is shown grey; untick it once the real copy is in.
 
 ## Publish on GitHub Pages
 

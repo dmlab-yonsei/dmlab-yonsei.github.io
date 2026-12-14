@@ -1,75 +1,66 @@
 ---
+// Text and media come from src/content/home.json (Pages CMS: "Home 페이지").
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import Illustration from '../components/Illustration.astro';
 import Video from '../components/Video.astro';
 import { u } from '../lib/url';
+import { rich } from '../lib/rich';
+import home from '../content/home.json';
+type Kind = 'race' | 'pour' | 'arm';
 ---
 <Base current="home">
   <section class="wrap hero">
-    <h1>What if an object's <span class="o">shape</span> and the <span class="g">motion</span> that uses it were designed together?</h1>
-    <p class="ph">One line on what the lab does: co-designing the form of everyday objects together with the human motion that uses them.</p>
+    <h1 set:html={rich(home.heroTitle)} />
+    {home.heroText.text && <p class:list={[{ ph: home.heroText.placeholder }]} set:html={rich(home.heroText.text)} />}
   </section>
 
   <div class="wrap">
-    <div class="reel">
-      <Video name="ladle-scoop" label="Ladle shape and scooping motion learned together in simulation" autoplay />
-      <span class="tag">Ladle shape and scooping motion, learned together</span>
-    </div>
-    <div class="reel fit">
-      <Video name="ladle-plot-1" label="Joint learning of ladle design and pouring policy: design, pouring pose and learning curves" autoplay />
-      <span class="tag">Ladle design and pouring policy, learning in progress</span>
-    </div>
+    {home.reels.map((r, i) => (
+      <div class:list={['reel', { fit: r.whiteBackground, stack: i > 0 }]}>
+        <Video name={r.video} label={r.label} autoplay />
+        {r.caption && <span class="tag">{r.caption}</span>}
+      </div>
+    ))}
   </div>
 
   <section class="wrap intro">
-    <h2>Form Follows Motion</h2>
-    <p class="ph"><b>Form Follows Motion</b> studies how an object's shape and the motion that uses it can be searched together, from problems with known answers to a muscle-driven human model.</p>
-    <p class="ph">Second paragraph: who runs the project, where, and with which partners.</p>
-    <a class="btn" href={u('/overview/')}>Our research</a>
+    <h2>{home.introHeading}</h2>
+    {home.introParagraphs.map((p) => <p class:list={[{ ph: p.placeholder }]} set:html={rich(p.text)} />)}
+    <a class="btn" href={u('/overview/')}>{home.introButton}</a>
   </section>
 
   <section class="wrap">
-    <Panel>
-      <span class="lab">Stage 1</span>
-      <h3>Optimization toward a known solution</h3>
-      <p class="ph">The ramp profile is optimized for the fastest descent; a valid method should converge to the cycloid.</p>
-      <a class="more" href={u('/overview/#stage-1')}>See project overview</a>
-      <Illustration slot="visual" kind="race" />
-    </Panel>
-    <Panel flip>
-      <span class="lab">Stage 2</span>
-      <h3>Joint optimization of form and action</h3>
-      <ul class="arrows">
-        <li>Pouring with cups and beakers</li>
-        <li>Scooping with ladles</li>
-        <li>Carrying and stirring</li>
-        <li class="ph">Fourth task or method</li>
-      </ul>
-      <a class="more" href={u('/overview/#stage-2')}>See project overview</a>
-      <Illustration slot="visual" kind="pour" />
-    </Panel>
-    <Panel>
-      <span class="lab">Stage 3</span>
-      <h3>Co-design with a human model</h3>
-      <p class="ph">A simulated human arm operates the object while its geometry evolves; form and motion converge as coupled pairs.</p>
-      <a class="more" href={u('/overview/#stage-3')}>See project overview</a>
-      <Illustration slot="visual" kind="arm" />
-    </Panel>
+    {home.stages.map((st, i) => (
+      <Panel flip={i % 2 === 1}>
+        <span class="lab">{st.label}</span>
+        <h3>{st.title}</h3>
+        {st.text.text && <p class:list={[{ ph: st.text.placeholder }]} set:html={rich(st.text.text)} />}
+        {st.bullets.length > 0 && (
+          <ul class="arrows">
+            {st.bullets.map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
+          </ul>
+        )}
+        <a class="more" href={u(st.link)}>See project overview</a>
+        <Illustration slot="visual" kind={st.illustration as Kind} />
+      </Panel>
+    ))}
   </section>
 
   <section class="wrap intro">
-    <span class="lab">Now</span>
-    <h2 class="now">Muscle-driven upper body</h2>
-    <p>The arm and neck now run on MS-Human-700 in MuJoCo: 220 muscles across both arms, the neck and the shoulder blades, eating with a 19 cm spoon. Run 12 found the first successes by bowing the head; run 13 penalized that, and the arm learned to lift the spoon instead.</p>
-    <a class="btn line" href={u('/history/')}>See the run log</a>
+    <span class="lab">{home.nowLabel}</span>
+    <h2 class="now">{home.nowHeading}</h2>
+    <p set:html={rich(home.nowText)} />
+    <a class="btn line" href={u('/history/')}>{home.nowButton}</a>
   </section>
-  <div class="wrap last">
-    <div class="reel">
-      <Video name="ms13-front" label="Run 13 final policy: the muscle-driven arm brings the spoon to the mouth" />
-      <span class="tag">Run 13, final policy: arm raised, spoon into the mouth in 1.2 s</span>
+  {home.nowVideo && (
+    <div class="wrap last">
+      <div class="reel">
+        <Video name={home.nowVideo} label={home.nowVideoLabel} />
+        {home.nowCaption && <span class="tag">{home.nowCaption}</span>}
+      </div>
     </div>
-  </div>
+  )}
 </Base>
 
 <style>
@@ -79,9 +70,10 @@ import { u } from '../lib/url';
   .intro h2 { margin-bottom: 22px; }
   .intro .now { margin-top: 8px; }
   .intro p { max-width: 640px; margin: 0 auto 18px; }
-  .intro b { color: #e6e6e6; font-weight: 500; }
+  .intro :global(b) { color: #e6e6e6; font-weight: 500; }
   .intro .btn { margin-top: 14px; }
-  .reel.fit { margin-top: 16px; background: #fff; }
+  .reel.stack { margin-top: 16px; }
+  .reel.fit { background: #fff; }
   .reel.fit :global(video) { object-fit: contain; }
   .last { padding-bottom: clamp(64px, 8vw, 110px); }
   @media (max-width: 760px) {

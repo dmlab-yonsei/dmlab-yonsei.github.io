@@ -1,0 +1,84 @@
+{
+  "compareColumns": [
+    {
+      "title": "Run 12",
+      "subtitle": "frontal approach"
+    },
+    {
+      "title": "Run 13",
+      "subtitle": "+ head-bow penalty"
+    }
+  ],
+  "compareRows": [
+    {
+      "label": "Successful candidates (of 51,200)",
+      "left": "14,498",
+      "right": "1,306"
+    },
+    {
+      "label": "Mean policy first succeeds",
+      "left": "gen 450",
+      "right": "gen 680"
+    },
+    {
+      "label": "Time to success, beads kept",
+      "left": "0.8 s, 4/4",
+      "right": "1.2 s, 3/4"
+    },
+    {
+      "label": "Arm elevation",
+      "left": "0.66 (barely raised)",
+      "right": "1.38"
+    },
+    {
+      "label": "Neck flexion",
+      "left": "−0.50 (bowed, at limit)",
+      "right": "+0.50 (tilted back, at limit)"
+    },
+    {
+      "label": "Way in",
+      "left": "From below, bowl tip first",
+      "right": "From above, toward the upper teeth"
+    }
+  ],
+  "compareVideo": "/media/ms13-front.mp4",
+  "compareVideoLabel": "Run 13 final mean policy, front view",
+  "compareCaption": "Run 13, final mean policy (g800), front",
+  "compareNote": "Next: the neck in run 13 hits the opposite limit, since tilting back is not penalized.",
+  "neckModels": [
+    {
+      "model": "MS-Human-700 (2024)",
+      "detail": "MoBL-ARMS arm, 54 neck muscles, one 3-axis joint at T1",
+      "decision": "Chosen"
+    },
+    {
+      "model": "HYOID / Neck6D (2018)",
+      "detail": "72 muscles, 6 DoF, validated; no arm",
+      "decision": "Fallback"
+    },
+    {
+      "model": "MASI (2017)",
+      "detail": "78 neck muscles; arms driven by torque",
+      "decision": "Excluded"
+    },
+    {
+      "model": "Full Body Model (2016)",
+      "detail": "Both arms, but no neck muscles",
+      "decision": "Excluded"
+    },
+    {
+      "model": "MyoSuite",
+      "detail": "Head with 2 axes, no neck muscles",
+      "decision": "Excluded"
+    },
+    {
+      "model": "AnyBody",
+      "detail": "Commercial, cannot convert to MuJoCo",
+      "decision": "Excluded"
+    }
+  ],
+  "intro": {
+    "text": "A running log of experiments, newest first.",
+    "placeholder": true
+  }
+}

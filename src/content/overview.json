@@ -1,0 +1,93 @@
+{
+  "intro": { "text": "One or two sentences that frame the whole project. Grey text is placeholder throughout.", "placeholder": true },
+  "panels": [
+    {
+      "anchor": "stage-1",
+      "label": "Stage 1",
+      "title": "Optimization toward a known solution",
+      "text": { "text": "Describe the known-answer test: what is optimized, how the shape is represented, and why convergence to the cycloid validates the method.", "placeholder": true },
+      "bullets": [],
+      "visual": "illustration",
+      "illustration": "race",
+      "video": "", "videoLabel": "", "video2": "", "video2Label": "",
+      "image": "", "imageAlt": "", "imageCaption": "",
+      "afterVideo": "", "afterVideoLabel": ""
+    },
+    {
+      "anchor": "stage-2",
+      "label": "Stage 2",
+      "title": "Joint optimization of form and action",
+      "text": { "text": "Describe the particle simulations: objects, tasks, how the agent edits the shape and how the score is defined.", "placeholder": true },
+      "bullets": [],
+      "visual": "video",
+      "illustration": "race",
+      "video": "/media/ladle-stir.mp4", "videoLabel": "Ladle stirring simulation", "video2": "", "video2Label": "",
+      "image": "", "imageAlt": "", "imageCaption": "",
+      "afterVideo": "", "afterVideoLabel": ""
+    },
+    {
+      "anchor": "",
+      "label": "Stage 2 · Cup",
+      "title": "Cup shape and pour angle, learned together",
+      "text": { "text": "A cup pours particles into a fixed receiver. Its profile and beak are design variables; the tilt angle is the behavior. Share of particles that land in the receiver:", "placeholder": false },
+      "bullets": [
+        { "text": "Start design: 36.8%", "placeholder": false },
+        { "text": "Behavior only (tilt 121.7°): 99.1%", "placeholder": false },
+        { "text": "Design only: 95.2%", "placeholder": false },
+        { "text": "Joint, best case (tilt 116.8°): 100%", "placeholder": false }
+      ],
+      "visual": "image",
+      "illustration": "race",
+      "video": "", "videoLabel": "", "video2": "", "video2Label": "",
+      "image": "/media/cup-shapes.jpg",
+      "imageAlt": "Four cup shapes in 3D and tilted side views: start design, behavior only, design only, joint",
+      "imageCaption": "Cup shapes redrawn from the learned parameters: (a) start, (b) behavior only, (c) design only, (d) joint, best case",
+      "afterVideo": "/media/cup-pour.mp4",
+      "afterVideoLabel": "Joint learning of cup design and pour angle with the receiver moved 1.0 farther: cup shape, pouring pose and learning curves"
+    },
+    {
+      "anchor": "",
+      "label": "Finding",
+      "title": "Representation matters",
+      "text": { "text": "Explain why the shape representation changed and what that did to learning.", "placeholder": true },
+      "bullets": [],
+      "visual": "two-videos",
+      "illustration": "race",
+      "video": "/media/ladle-blender.mp4", "videoLabel": "Ladle simulation in Blender",
+      "video2": "/media/ladle-plot-1.mp4", "video2Label": "Ladle design and pouring policy learning plots",
+      "image": "", "imageAlt": "", "imageCaption": "",
+      "afterVideo": "", "afterVideoLabel": ""
+    },
+    {
+      "anchor": "stage-3",
+      "label": "Stage 3",
+      "title": "Co-design with a human model",
+      "text": { "text": "Describe the simulated arm, what is optimized jointly, and the key result.", "placeholder": true },
+      "bullets": [],
+      "visual": "video",
+      "illustration": "race",
+      "video": "/media/spoon-pair.mp4", "videoLabel": "Spoon design comparison", "video2": "", "video2Label": "",
+      "image": "", "imageAlt": "", "imageCaption": "",
+      "afterVideo": "", "afterVideoLabel": ""
+    },
+    {
+      "anchor": "",
+      "label": "Ongoing",
+      "title": "MS-Human-700 upper body",
+      "text": { "text": "", "placeholder": false },
+      "bullets": [
+        { "text": "Arm: MoBL-ARMS, same muscle forces as User-in-the-Box", "placeholder": false },
+        { "text": "Neck and trunk: Bruno 2015, 54 neck muscles", "placeholder": false },
+        { "text": "Fatigue: 3CC-r added in the environment code", "placeholder": false },
+        { "text": "Task: four 5 mm beads on a 19 cm, 30 g spoon, into a mouth open 35°", "placeholder": false }
+      ],
+      "visual": "image",
+      "illustration": "race",
+      "video": "", "videoLabel": "", "video2": "", "video2Label": "",
+      "image": "/media/success-poses.jpg",
+      "imageAlt": "Skeleton holding a spoon at its open mouth, seen from the front, the side, close up and with head colliders",
+      "imageCaption": "Success pose found by joint-angle optimization: front, side, close-up, colliders",
+      "afterVideo": "", "afterVideoLabel": ""
+    }
+  ]
+}

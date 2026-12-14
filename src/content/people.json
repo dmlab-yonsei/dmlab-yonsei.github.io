@@ -1,0 +1,27 @@
+{
+  "pi": {
+    "name": "Sangwon Lee",
+    "nameKo": "이상원",
+    "role": "Professor, Department of Integrated Design, Yonsei University",
+    "photo": "/media/people/sangwon-lee.jpg",
+    "email": "sangwon.lee@yonsei.ac.kr",
+    "education": [
+      "Ph.D. in Computer Science, Northwestern University (2007)",
+      "M.S. in Computational Design, Carnegie Mellon University (2003)",
+      "B.S. in Architecture, Seoul National University (1999)"
+    ],
+    "roles": [
+      "Assistant, Associate & Full Professor, Dept. of Integrated Design, Yonsei University (2011–present)",
+      "Executive Board Member, International Association of Societies of Design Research, IASDR (2026–present)",
+      "Vice President, Korea Society of Design Science (2026–present)",
+      "Managing Director, Archives of Design Research (2022–present)",
+      "Senior Software Engineer, Intel Corporation, Hillsboro, OR (2007–2011)"
+    ]
+  },
+  "members": [
+    { "name": "Name", "role": "PhD Student", "photo": "", "placeholder": true },
+    { "name": "Name", "role": "PhD Student", "photo": "", "placeholder": true },
+    { "name": "Name", "role": "MS Student", "photo": "", "placeholder": true },
+    { "name": "Name", "role": "MS Student", "photo": "", "placeholder": true }
+  ]
+}
