@@ -1,0 +1,333 @@
+# Pages CMS (https://app.pagescms.org) editing setup.
+# Every save is a commit to main; the GitHub Action then rebuilds the site (about 1–2 minutes).
+
+media:
+  input: public/media
+  output: /media
+
+components:
+  para:
+    type: object
+    fields:
+      - name: text
+        label: 문장
+        type: text
+        description: "**굵게**  [[주황 강조]]  ((초록 강조))  [링크 글자](https://...)"
+      - name: placeholder
+        label: 임시 문구 (회색으로 표시)
+        type: boolean
+        description: 실제 문구를 넣었다면 체크를 끄세요.
+
+content:
+  # ───────────── 자주 고치는 것 ─────────────
+  - name: history
+    label: Project History 항목
+    type: collection
+    path: src/content/history
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, stage]
+      primary: title
+      sort: [sortDate, title]
+      default:
+        sort: sortDate
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 표시 날짜
+        type: string
+        description: 화면에 그대로 보이는 글자. 예) Dec 2026, Dec 1–4, 2026
+        required: true
+      - name: sortDate
+        label: 정렬용 날짜
+        type: date
+        description: 최신 날짜가 맨 위에 옵니다. 화면에는 안 보여요.
+        required: true
+      - name: stage
+        label: Stage
+        type: select
+        options:
+          values: ["1", "2", "3"]
+        required: true
+      - name: body
+        label: 본문
+        type: rich-text
+      - name: placeholder
+        label: 임시 문구 (회색으로 표시)
+        type: boolean
+      - name: figures
+        label: 이미지
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: 이미지 파일
+            type: image
+          - name: alt
+            label: 대체 텍스트 (이미지 설명)
+            type: string
+          - name: caption
+            label: 캡션
+            type: string
+      - name: figuresWidth
+        label: 이미지 영역 최대 너비 (px)
+        type: number
+        description: 0이면 전체 너비
+      - name: videos
+        label: 영상 (mp4)
+        type: file
+        list: true
+        description: 같은 이름의 .jpg가 있으면 썸네일로 씁니다.
+      - name: special
+        label: 특수 블록
+        type: select
+        description: 보통은 none. runs = Run 기록 스트립, compare = Run 12/13 비교표, neck = 목 모델 표
+        options:
+          values: [none, runs, compare, neck]
+
+  - name: runs
+    label: 실험 Run 기록
+    type: file
+    path: src/content/runs.json
+    list: true
+    fields:
+      - name: id
+        label: Run 번호
+        type: string
+        description: 예) 14, 08–09
+      - name: change
+        label: 바뀐 점
+        type: string
+      - name: gens
+        label: 세대 수 (generations)
+        type: string
+      - name: time
+        label: 소요 시간
+        type: string
+        description: 예) 6.6 h (비워도 됨)
+      - name: result
+        label: 결과
+        type: string
+      - name: status
+        label: 상태
+        type: select
+        description: 0 = 실패, 1 = 입 영역 도달, 2 = 성공
+        options:
+          values: ["0", "1", "2"]
+
+  - name: home
+    label: Home 페이지
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: heroTitle
+        label: 맨 위 큰 제목
+        type: text
+        description: "[[주황]] ((초록)) 으로 강조"
+      - name: heroText
+        label: 맨 위 설명
+        component: para
+      - name: reels
+        label: 상단 영상
+        type: object
+        list: true
+        fields:
+          - { name: video, label: 영상 파일, type: file }
+          - { name: label, label: 영상 설명 (스크린리더용), type: string }
+          - { name: caption, label: 영상 위 태그 문구, type: string }
+          - { name: whiteBackground, label: 흰 배경으로 (그래프 영상용), type: boolean }
+      - name: introHeading
+        label: 소개 제목
+        type: string
+      - name: introParagraphs
+        label: 소개 문단
+        component: para
+        list: true
+      - name: introButton
+        label: 소개 버튼 글자
+        type: string
+      - name: stages
+        label: Stage 카드
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 라벨, type: string }
+          - { name: title, label: 제목, type: string }
+          - { name: text, label: 설명, component: para }
+          - { name: bullets, label: 화살표 목록, component: para, list: true }
+          - name: illustration
+            label: 그림
+            type: select
+            options:
+              values: [race, pour, arm]
+          - { name: link, label: 링크, type: string, description: "예) /overview/#stage-1" }
+      - name: nowLabel
+        label: Now 라벨
+        type: string
+      - name: nowHeading
+        label: Now 제목
+        type: string
+      - name: nowText
+        label: Now 본문
+        type: text
+      - name: nowButton
+        label: Now 버튼 글자
+        type: string
+      - name: nowVideo
+        label: Now 영상
+        type: file
+      - name: nowVideoLabel
+        label: Now 영상 설명 (스크린리더용)
+        type: string
+      - name: nowCaption
+        label: Now 영상 위 태그 문구
+        type: string
+
+  - name: people
+    label: 팀원
+    type: file
+    path: src/content/people.json
+    fields:
+      - name: pi
+        label: 지도교수
+        type: object
+        fields:
+          - { name: name, label: 이름 (영문), type: string }
+          - { name: nameKo, label: 이름 (한글), type: string }
+          - { name: role, label: 직함, type: string }
+          - { name: photo, label: 사진, type: image }
+          - { name: email, label: 이메일, type: string }
+          - { name: education, label: 학력, type: string, list: true }
+          - { name: roles, label: 경력, type: string, list: true }
+      - name: members
+        label: 구성원
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 이름, type: string }
+          - { name: role, label: 과정/역할, type: string }
+          - { name: photo, label: 사진 (세로 4:5 권장), type: image }
+          - { name: placeholder, label: 임시 정보 (회색으로 표시), type: boolean }
+
+  # ───────────── 가끔 고치는 것 ─────────────
+  - name: research
+    label: Research 페이지
+    type: file
+    path: src/content/research.json
+    fields:
+      - { name: title, label: 큰 제목, type: string }
+      - { name: projectsSubtitle, label: Projects 부제, type: string }
+      - name: projects
+        label: 프로젝트 카드 (가로 스크롤)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: stage, label: Stage 표시, type: string }
+          - { name: text, label: 설명, type: text }
+          - { name: image, label: 이미지 (16:10), type: image }
+          - { name: link, label: 링크, type: string }
+      - name: experiments
+        label: Recent experiments
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: date, label: 날짜 표시, type: string }
+          - { name: stage, label: Stage 표시, type: string }
+          - { name: image, label: 정사각형 이미지, type: image }
+          - { name: link, label: 링크, type: string }
+
+  - name: overview
+    label: Project Overview 페이지
+    type: file
+    path: src/content/overview.json
+    fields:
+      - name: intro
+        label: 맨 위 설명
+        component: para
+      - name: panels
+        label: 패널 (좌우 자동 교차)
+        type: object
+        list: true
+        fields:
+          - { name: anchor, label: 링크용 ID, type: string, description: "stage-1처럼 쓰면 /overview/#stage-1 로 연결됨. 보통 비워둠" }
+          - { name: label, label: 라벨, type: string }
+          - { name: title, label: 제목, type: string }
+          - { name: text, label: 설명, component: para }
+          - { name: bullets, label: 화살표 목록, component: para, list: true }
+          - name: visual
+            label: 옆에 둘 것
+            type: select
+            options:
+              values: [illustration, video, two-videos, image, none]
+          - name: illustration
+            label: 그림 (illustration 선택 시)
+            type: select
+            options:
+              values: [race, pour, arm]
+          - { name: video, label: 영상 (video / two-videos), type: file }
+          - { name: videoLabel, label: 영상 설명, type: string }
+          - { name: video2, label: 두 번째 영상 (two-videos), type: file }
+          - { name: video2Label, label: 두 번째 영상 설명, type: string }
+          - { name: image, label: 이미지 (image), type: image }
+          - { name: imageAlt, label: 이미지 대체 텍스트, type: string }
+          - { name: imageCaption, label: 이미지 캡션, type: string }
+          - { name: afterVideo, label: 패널 아래 넓은 영상 (흰 배경), type: file }
+          - { name: afterVideoLabel, label: 아래 영상 설명, type: string }
+
+  - name: history-page
+    label: Project History 표·소개
+    type: file
+    path: src/content/history-page.json
+    fields:
+      - { name: intro, label: 맨 위 설명, component: para }
+      - name: compareColumns
+        label: 비교표 열 제목 (2개)
+        type: object
+        list: { min: 2, max: 2 }
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: subtitle, label: 부제, type: string }
+      - name: compareRows
+        label: 비교표 행
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 항목, type: string }
+          - { name: left, label: 왼쪽 값, type: string }
+          - { name: right, label: 오른쪽 값, type: string }
+      - { name: compareVideo, label: 비교표 옆 영상, type: file }
+      - { name: compareVideoLabel, label: 영상 설명, type: string }
+      - { name: compareCaption, label: 영상 캡션, type: string }
+      - { name: compareNote, label: 표 아래 메모, type: text }
+      - name: neckModels
+        label: 목 모델 표
+        type: object
+        list: true
+        fields:
+          - { name: model, label: 모델, type: string }
+          - { name: detail, label: 설명, type: string }
+          - name: decision
+            label: 결정
+            type: select
+            options:
+              values: [Chosen, Fallback, Excluded]
+
+  - name: site
+    label: 연구실 정보 (Contact·Footer)
+    type: file
+    path: src/content/site.json
+    fields:
+      - { name: name, label: 연구실 이름, type: string }
+      - { name: university, label: 학교, type: string }
+      - { name: department, label: 학과, type: string }
+      - { name: address, label: 주소, type: string }
+      - { name: addressPlaceholder, label: 주소가 임시 문구 (회색), type: boolean }
+      - { name: email, label: 대표 이메일, type: string }
+      - { name: emailPlaceholder, label: 이메일이 임시 문구 (회색), type: boolean }
