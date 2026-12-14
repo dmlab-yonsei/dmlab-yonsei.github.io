@@ -23,6 +23,7 @@ Every save is a commit to `main`, and the site rebuilds in about 1–2 minutes. 
 | ES run log | `src/content/runs.json` (실험 Run 기록) |
 | Home page text and videos | `src/content/home.json` (Home 페이지) |
 | People | `src/content/people.json` (팀원) |
+| Publications | `src/content/publications.json` (논문 (Publications)) |
 | Research page cards | `src/content/research.json` (Research 페이지) |
 | Project Overview panels | `src/content/overview.json` (Project Overview 페이지) |
 | History tables and intro | `src/content/history-page.json` (Project History 표·소개) |

@@ -1,0 +1,94 @@
+---
+// Papers come from src/content/publications.json (Pages CMS: "논문 (Publications)"), newest year first.
+// Pages CMS drops empty fields when saving, so every field is optional here.
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+import { rich } from '../lib/rich';
+import raw from '../content/publications.json';
+
+type Pub = {
+  title?: string; titleAlt?: string; authors?: string[]; venue?: string; year?: number | string; pages?: string;
+  type?: string; summary?: string; keywords?: string[]; image?: string; imageAlt?: string;
+  pdf?: string; link?: string; related?: string;
+};
+const data = raw as { intro?: { text?: string; placeholder?: boolean }; items?: Pub[] };
+const items = (data.items ?? [])
+  .filter((p) => p && p.title)
+  .map((p, i) => ({ ...p, i, y: Number(p.year) || 0 }))
+  .sort((a, b) => b.y - a.y || a.i - b.i);
+const years = [...new Set(items.map((p) => p.y))];
+const href = (v?: string) => (!v ? '' : /^https?:/.test(v) ? v : u(v));
+---
+<Base title="Publications" current="publications">
+  <section class="wrap phead">
+    <h2>Publications</h2>
+    {data.intro?.text && <p class:list={[{ ph: data.intro.placeholder }]} set:html={rich(data.intro.text)} />}
+  </section>
+
+  <section class="wrap pubs">
+    {items.length === 0 && <p class="ph">No publications yet.</p>}
+    {years.map((y) => (
+      <div class="year">
+        <h3 class="yh">{y || 'Other'}</h3>
+        <ol class="list">
+          {items.filter((p) => p.y === y).map((p) => (
+            <li class="pub">
+              {p.image
+                ? <div class="thumb"><img src={u(p.image)} alt={p.imageAlt || ''} loading="lazy" decoding="async" /></div>
+                : <div class="thumb empty" aria-hidden="true"></div>}
+              <div class="txt">
+                {p.type && <div class="tags"><span class="tag">{p.type}</span></div>}
+                <h4>{p.link ? <a href={href(p.link)}>{p.title}</a> : p.title}</h4>
+                {p.titleAlt && <p class="alt">{p.titleAlt}</p>}
+                {p.authors && p.authors.length > 0 && <p class="auth">{p.authors.filter(Boolean).join(', ')}</p>}
+                <p class="cite">{[p.venue, p.pages, p.y || ''].filter(Boolean).join(', ')}</p>
+                {p.summary && <p class="sum" set:html={rich(p.summary)} />}
+                {p.keywords && p.keywords.length > 0 && (
+                  <ul class="kw">{p.keywords.filter(Boolean).map((k) => <li>{k}</li>)}</ul>
+                )}
+                {(p.pdf || p.link || p.related) && (
+                  <div class="links">
+                    {p.pdf && <a href={href(p.pdf)} target="_blank" rel="noopener">PDF</a>}
+                    {p.link && <a href={href(p.link)} target="_blank" rel="noopener">Paper page</a>}
+                    {p.related && <a href={href(p.related)}>Related project</a>}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .pubs { padding-bottom: 96px; }
+  .year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 28px; margin-top: 8px; }
+  .yh { font: 500 clamp(26px, 2.6vw, 34px) var(--display); color: #fff; margin: 0; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .pub { display: grid; grid-template-columns: clamp(180px, 24vw, 320px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding-bottom: 40px; }
+  .pub + .pub { border-top: 1px solid var(--line); padding-top: 32px; }
+  .thumb { align-self: start; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #262626; }
+  .thumb img { width: 100%; height: auto; display: block; }
+  .thumb.empty { aspect-ratio: 16 / 10; background: #151515; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--mut); font-size: 14px; }
+  .tag { border: 1px solid var(--edge); border-radius: 999px; padding: 3px 10px; color: #e6e6e6; font-size: 13px; }
+  .pub h4, .alt { word-break: keep-all; overflow-wrap: anywhere; }
+  .pub h4 { margin: 12px 0 0; font: 500 clamp(20px, 1.9vw, 26px)/1.25 var(--display); color: #fff; letter-spacing: -0.01em; }
+  .pub h4 a { color: inherit; text-decoration: none; }
+  .pub h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .alt { margin-top: 6px; color: #cfcfcf; font-size: 16px; }
+  .auth { margin-top: 12px; color: #e6e6e6; font-size: 15px; }
+  .cite { margin-top: 4px; color: var(--mut); font-size: 14px; }
+  .sum { margin-top: 14px; max-width: 68ch; color: var(--txt); font-size: 15px; }
+  .kw { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw li { background: #1a1a1a; border-radius: 6px; padding: 4px 9px; color: var(--mut); font-size: 13px; }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; }
+  .links a { color: #fff; font-size: 15px; text-underline-offset: 5px; }
+  @media (max-width: 860px) {
+    .year { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .pub { grid-template-columns: minmax(0, 1fr); }
+    .thumb { max-width: 420px; }
+  }
+</style>

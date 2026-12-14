@@ -214,6 +214,37 @@ content:
           - { name: photo, label: 사진 (세로 4:5 권장), type: image }
           - { name: placeholder, label: 임시 정보 (회색으로 표시), type: boolean }
 
+  - name: publications
+    label: 논문 (Publications)
+    type: file
+    path: src/content/publications.json
+    fields:
+      - { name: intro, label: 맨 위 설명, component: para }
+      - name: items
+        label: 논문
+        type: object
+        list: true
+        description: 연도가 최신인 순서로 자동 정렬돼요. 같은 연도 안에서는 이 목록 순서대로 나와요.
+        fields:
+          - { name: title, label: 제목, type: string, required: true }
+          - { name: titleAlt, label: 다른 언어 제목, type: string, description: 한국어 논문이면 영문 제목 등 }
+          - { name: authors, label: 저자 (한 칸에 한 명), type: string, list: true }
+          - { name: venue, label: 학회지/학술대회, type: string, description: "예) Proceedings of HCI Korea 2024" }
+          - { name: year, label: 연도, type: number }
+          - { name: pages, label: 페이지, type: string, description: "예) pp. 267–271" }
+          - name: type
+            label: 종류
+            type: select
+            options:
+              values: [Conference, Journal, Poster, Workshop, Thesis, Preprint]
+          - { name: summary, label: 요약 (2~3문장), type: text }
+          - { name: keywords, label: 키워드, type: string, list: true }
+          - { name: image, label: 대표 이미지, type: image }
+          - { name: imageAlt, label: 이미지 설명, type: string }
+          - { name: pdf, label: PDF 파일, type: file, description: 저작권상 공개해도 되는 경우에만 올려주세요 }
+          - { name: link, label: 논문 페이지 링크 (DOI 등), type: string }
+          - { name: related, label: 관련 프로젝트 링크, type: string, description: "예) /overview/#stage-2" }
+
   # ───────────── 가끔 고치는 것 ─────────────
   - name: research
     label: Research 페이지

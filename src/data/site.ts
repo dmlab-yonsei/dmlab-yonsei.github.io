@@ -8,6 +8,7 @@ export const nav = [
   { key: 'research', label: 'Research', href: '/research/' },
   { key: 'overview', label: 'Project Overview', href: '/overview/' },
   { key: 'history', label: 'Project History', href: '/history/' },
+  { key: 'publications', label: 'Publications', href: '/publications/' },
   { key: 'people', label: 'Our Team', href: '/people/' },
   { key: 'contact', label: 'Contact Us', href: '/contact/' },
 ];

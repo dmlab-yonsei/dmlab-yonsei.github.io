@@ -1,0 +1,60 @@
+{
+  "intro": {
+    "text": "Papers from the Form Follows Motion project, newest first.",
+    "placeholder": false
+  },
+  "items": [
+    {
+      "title": "A Parameter-Based Simulation Model for Enhancing the Ideation and Evaluation of Product Design",
+      "titleAlt": "",
+      "authors": [
+        "Dongjoon Kwak",
+        "Mansoo Kim",
+        "Mingzhu Cui",
+        "Sangwon Lee"
+      ],
+      "venue": "Proceedings of HCI Korea 2024",
+      "year": 2024,
+      "pages": "pp. 267–271",
+      "type": "Conference",
+      "summary": "A Blender and Python simulation in which a cup's profile (seven layers) and the pouring conditions are set as parameters, so designers can check how much liquid reaches a receiver while they sketch. In a study with six industrial designers, the model made ideation and evaluation faster than sketching alone.",
+      "keywords": [
+        "Industrial Design",
+        "Product Design",
+        "Design Process",
+        "Computer-Aided Design"
+      ],
+      "image": "/media/publications/pub-parameter-sim.jpg",
+      "imageAlt": "Blender window with a cup pouring particles into a receiver beside the Python code that sets its parameters",
+      "pdf": "",
+      "link": "",
+      "related": "/overview/#stage-2"
+    },
+    {
+      "title": "심미성과 기능성을 고려한 제너러티브 디자인 제안",
+      "titleAlt": "Proposal of a Generative Design Considering Aesthetics and Functionality",
+      "authors": [
+        "Mansoo Kim",
+        "Dahye Chung",
+        "Ahyoung Jeong",
+        "Sangwon Lee"
+      ],
+      "venue": "Proceedings of HCI Korea 2023",
+      "year": 2023,
+      "pages": "pp. 765–768",
+      "type": "Conference",
+      "summary": "A generative design process that uses reinforcement learning for function and a GAN for aesthetics. Simulation-driven designs and designs by trained designers are merged, and experts can weight one side over the other before the final decision.",
+      "keywords": [
+        "Generative Design Process",
+        "Artificial Intelligence",
+        "Reinforcement Learning",
+        "GAN"
+      ],
+      "image": "/media/publications/pub-generative-design.jpg",
+      "imageAlt": "Diagram of the proposed process: reinforcement-learning designs and designer sketches combined by a GAN, then an expert decision",
+      "pdf": "",
+      "link": "",
+      "related": "/overview/#stage-2"
+    }
+  ]
+}
