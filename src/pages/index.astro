@@ -12,13 +12,13 @@ type Kind = 'race' | 'pour' | 'arm';
 <Base current="home">
   <section class="wrap hero">
     <h1 set:html={rich(home.heroTitle)} />
-    {home.heroText.text && <p class:list={[{ ph: home.heroText.placeholder }]} set:html={rich(home.heroText.text)} />}
+    {home.heroText?.text && <p class:list={[{ ph: home.heroText.placeholder }]} set:html={rich(home.heroText.text)} />}
   </section>
 
   <div class="wrap">
-    {home.reels.map((r, i) => (
+    {(home.reels ?? []).filter((r) => r?.video).map((r, i) => (
       <div class:list={['reel', { fit: r.whiteBackground, stack: i > 0 }]}>
-        <Video name={r.video} label={r.label} autoplay />
+        <Video name={r.video} label={r.label || r.caption || ''} autoplay />
         {r.caption && <span class="tag">{r.caption}</span>}
       </div>
     ))}
@@ -26,23 +26,23 @@ type Kind = 'race' | 'pour' | 'arm';
 
   <section class="wrap intro">
     <h2>{home.introHeading}</h2>
-    {home.introParagraphs.map((p) => <p class:list={[{ ph: p.placeholder }]} set:html={rich(p.text)} />)}
+    {(home.introParagraphs ?? []).filter((p) => p?.text).map((p) => <p class:list={[{ ph: p.placeholder }]} set:html={rich(p.text)} />)}
     <a class="btn" href={u('/overview/')}>{home.introButton}</a>
   </section>
 
   <section class="wrap">
-    {home.stages.map((st, i) => (
+    {(home.stages ?? []).map((st, i) => (
       <Panel flip={i % 2 === 1}>
         <span class="lab">{st.label}</span>
         <h3>{st.title}</h3>
-        {st.text.text && <p class:list={[{ ph: st.text.placeholder }]} set:html={rich(st.text.text)} />}
-        {st.bullets.length > 0 && (
+        {st.text?.text && <p class:list={[{ ph: st.text.placeholder }]} set:html={rich(st.text.text)} />}
+        {(st.bullets ?? []).length > 0 && (
           <ul class="arrows">
-            {st.bullets.map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
+            {(st.bullets ?? []).map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
           </ul>
         )}
-        <a class="more" href={u(st.link)}>See project overview</a>
-        <Illustration slot="visual" kind={st.illustration as Kind} />
+        <a class="more" href={u(st.link || '/overview/')}>See project overview</a>
+        <Illustration slot="visual" kind={(st.illustration || 'race') as Kind} />
       </Panel>
     ))}
   </section>
@@ -50,13 +50,13 @@ type Kind = 'race' | 'pour' | 'arm';
   <section class="wrap intro">
     <span class="lab">{home.nowLabel}</span>
     <h2 class="now">{home.nowHeading}</h2>
-    <p set:html={rich(home.nowText)} />
+    {home.nowText && <p set:html={rich(home.nowText)} />}
     <a class="btn line" href={u('/history/')}>{home.nowButton}</a>
   </section>
   {home.nowVideo && (
     <div class="wrap last">
       <div class="reel">
-        <Video name={home.nowVideo} label={home.nowVideoLabel} />
+        <Video name={home.nowVideo} label={home.nowVideoLabel || home.nowHeading || ''} />
         {home.nowCaption && <span class="tag">{home.nowCaption}</span>}
       </div>
     </div>

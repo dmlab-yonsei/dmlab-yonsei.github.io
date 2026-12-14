@@ -8,7 +8,7 @@ import { u } from '../lib/url';
 
   <section class="wrap">
     <article class="pi">
-      <div class="pi-photo"><img src={u(pi.photo)} alt={`Portrait of ${pi.name}`} /></div>
+      {pi.photo && <div class="pi-photo"><img src={u(pi.photo)} alt={`Portrait of ${pi.name}`} /></div>}
       <div class="pi-text">
         <span class="lab">Principal Investigator</span>
         <h3>{pi.name} <span class="ko">{pi.nameKo}</span></h3>

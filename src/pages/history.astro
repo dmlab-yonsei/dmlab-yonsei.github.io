@@ -11,12 +11,12 @@ import page from '../content/history-page.json';
 
 const entries = (await getCollection('history')).sort((a, b) => b.data.sortDate.getTime() - a.data.sortDate.getTime());
 const events = await Promise.all(entries.map(async (e) => ({ ...e.data, Body: (await render(e)).Content })));
-const [colA, colB] = page.compareColumns;
+const [colA = { title: '', subtitle: '' }, colB = { title: '', subtitle: '' }] = page.compareColumns ?? [];
 ---
 <Base title="Project History" current="history">
   <section class="wrap phead">
     <h2>Project History</h2>
-    {page.intro.text && <p class:list={[{ ph: page.intro.placeholder }]} set:html={rich(page.intro.text)} />}
+    {page.intro?.text && <p class:list={[{ ph: page.intro.placeholder }]} set:html={rich(page.intro.text)} />}
     <div class="chips" id="hchips">
       <button class="chip" data-h="all" aria-pressed="true">All</button>
       <button class="chip" data-h="1" aria-pressed="false">Stage 1</button>
@@ -38,12 +38,12 @@ const [colA, colB] = page.compareColumns;
                 <div class="tbl" role="region" aria-label={`${colA.title} vs ${colB.title}`} tabindex="0">
                   <table>
                     <thead><tr><th></th><th>{colA.title}<br /><span>{colA.subtitle}</span></th><th>{colB.title}<br /><span>{colB.subtitle}</span></th></tr></thead>
-                    <tbody>{page.compareRows.map((r) => <tr><th>{r.label}</th><td>{r.left}</td><td>{r.right}</td></tr>)}</tbody>
+                    <tbody>{(page.compareRows ?? []).map((r) => <tr><th>{r.label}</th><td>{r.left}</td><td>{r.right}</td></tr>)}</tbody>
                   </table>
                 </div>
                 {page.compareVideo && (
                   <div class="clip">
-                    <Video name={page.compareVideo} label={page.compareVideoLabel} />
+                    <Video name={page.compareVideo} label={page.compareVideoLabel || ''} />
                     {page.compareCaption && <small>{page.compareCaption}</small>}
                   </div>
                 )}
@@ -53,17 +53,17 @@ const [colA, colB] = page.compareColumns;
           )}
           {e.special === 'neck' && (
             <ul class="neck">
-              {page.neckModels.map((n) => <li><b>{n.model}</b><span>{n.detail}</span><em class={n.decision === 'Chosen' ? 'on' : ''}>{n.decision}</em></li>)}
+              {(page.neckModels ?? []).map((n) => <li><b>{n.model}</b><span>{n.detail}</span><em class={n.decision === 'Chosen' ? 'on' : ''}>{n.decision}</em></li>)}
             </ul>
           )}
           {e.figures && e.figures.length > 0 && (
             <div class="vids" style={e.figuresWidth ? `max-width:${e.figuresWidth}px` : undefined}>
-              {e.figures.map((f) => <Figure name={f.image} alt={f.alt} caption={f.caption || undefined} />)}
+              {e.figures.filter((f) => f?.image).map((f) => <Figure name={f.image} alt={f.alt || ''} caption={f.caption || undefined} />)}
             </div>
           )}
           {e.videos && e.videos.length > 0 && (
             <div class="vids">
-              {e.videos.map((v) => <Video name={v} label={e.title} />)}
+              {e.videos.filter(Boolean).map((v) => <Video name={v} label={e.title} />)}
             </div>
           )}
         </div>

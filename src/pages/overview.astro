@@ -13,20 +13,20 @@ type Kind = 'race' | 'pour' | 'arm';
 <Base title="Project Overview" current="overview">
   <section class="wrap phead">
     <h2>Project Overview</h2>
-    {overview.intro.text && <p class:list={[{ ph: overview.intro.placeholder }]} set:html={rich(overview.intro.text)} />}
+    {overview.intro?.text && <p class:list={[{ ph: overview.intro.placeholder }]} set:html={rich(overview.intro.text)} />}
   </section>
   <section class="wrap body">
-    {overview.panels.map((p, i) => (
+    {(overview.panels ?? []).map((p, i) => (
       <Panel flip={i % 2 === 1} id={p.anchor || undefined}>
         <span class="lab">{p.label}</span>
         <h3>{p.title}</h3>
-        {p.text.text && <p class:list={[{ ph: p.text.placeholder }]} set:html={rich(p.text.text)} />}
-        {p.bullets.length > 0 && (
+        {p.text?.text && <p class:list={[{ ph: p.text.placeholder }]} set:html={rich(p.text.text)} />}
+        {(p.bullets ?? []).length > 0 && (
           <ul class="arrows">
-            {p.bullets.map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
+            {(p.bullets ?? []).map((b) => <li class:list={[{ ph: b.placeholder }]} set:html={rich(b.text)} />)}
           </ul>
         )}
-        {p.visual === 'illustration' && <Illustration slot="visual" kind={p.illustration as Kind} />}
+        {p.visual === 'illustration' && <Illustration slot="visual" kind={(p.illustration || 'race') as Kind} />}
         {p.visual === 'video' && p.video && <Video slot="visual" name={p.video} label={p.videoLabel || p.title} />}
         {p.visual === 'two-videos' && (
           <div slot="visual" class="duo">
@@ -34,7 +34,7 @@ type Kind = 'race' | 'pour' | 'arm';
             {p.video2 && <Video name={p.video2} label={p.video2Label || p.title} />}
           </div>
         )}
-        {p.visual === 'image' && p.image && <Figure slot="visual" name={p.image} alt={p.imageAlt} caption={p.imageCaption || undefined} />}
+        {p.visual === 'image' && p.image && <Figure slot="visual" name={p.image} alt={p.imageAlt || ''} caption={p.imageCaption || undefined} />}
         {p.afterVideo && (
           <div slot="after" class="white">
             <Video name={p.afterVideo} label={p.afterVideoLabel || p.title} />
