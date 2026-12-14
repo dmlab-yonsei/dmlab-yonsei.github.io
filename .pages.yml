@@ -324,6 +324,7 @@ content:
     type: file
     path: src/content/site.json
     fields:
+      - { name: siteTitle, label: 브라우저 탭 제목, type: string, description: "하위 페이지는 'Project History | 이 제목'처럼 표시돼요" }
       - { name: name, label: 연구실 이름, type: string }
       - { name: university, label: 학교, type: string }
       - { name: department, label: 학과, type: string }
