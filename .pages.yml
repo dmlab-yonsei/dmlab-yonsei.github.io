@@ -299,17 +299,6 @@ content:
                 fields:
                   - { name: image, label: 사진, type: image }
                   - { name: alt, label: 사진 설명 (스크린리더용), type: string }
-      - name: experiments
-        label: Recent experiments
-        type: object
-        list: true
-        fields:
-          - { name: title, label: 제목, type: string }
-          - { name: date, label: 날짜 표시, type: string }
-          - { name: stage, label: Stage 표시, type: string }
-          - { name: image, label: 정사각형 이미지, type: image }
-          - { name: link, label: 링크, type: string }
-
   - name: overview
     label: Project Overview 페이지
     type: file

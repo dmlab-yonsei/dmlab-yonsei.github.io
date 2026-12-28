@@ -22,4 +22,3 @@ export const prototypes = {
     photos: ((x.photos ?? []) as any[]).filter((y) => y?.image).map((y) => ({ image: y.image as string, alt: (y.alt ?? '') as string })),
   })).filter((x) => x.photos.length > 0 || x.model),
 };
-export const experiments = (data.experiments ?? []).filter(Boolean).map(card);

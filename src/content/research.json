@@ -38,50 +38,6 @@
       "link": "/history/"
     }
   ],
-  "experiments": [
-    {
-      "title": "Run 13: the arm, not the neck, lifts the spoon",
-      "date": "December 2026",
-      "stage": "Stage 3",
-      "image": "/media/research/sq-run13.jpg",
-      "link": "/history/"
-    },
-    {
-      "title": "Run 12: first successful bites",
-      "date": "December 2026",
-      "stage": "Stage 3",
-      "image": "/media/research/sq-run12.jpg",
-      "link": "/history/"
-    },
-    {
-      "title": "Changing the grip on the spoon",
-      "date": "December 2026",
-      "stage": "Stage 3",
-      "image": "/media/research/sq-grip.jpg",
-      "link": "/history/"
-    },
-    {
-      "title": "Cup shape and pour angle, learned together",
-      "date": "December 2026",
-      "stage": "Stage 2",
-      "image": "/media/research/sq-cup.jpg",
-      "link": "/overview/#stage-2"
-    },
-    {
-      "title": "Choosing a neck model for the human body",
-      "date": "November 2026",
-      "stage": "Stage 3",
-      "image": "/media/research/sq-neck.jpg",
-      "link": "/history/"
-    },
-    {
-      "title": "Ladle design and pouring policy",
-      "date": "December 2026",
-      "stage": "Stage 2",
-      "image": "/media/research/sq-ladle.jpg",
-      "link": "/overview/#stage-2"
-    }
-  ],
   "lab": {
     "heading": "In the lab",
     "subtitle": "Designs from the simulations, printed and held in the hand.",

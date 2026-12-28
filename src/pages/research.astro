@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { page, projects, experiments, lab, prototypes } from '../data/research';
+import { page, projects, lab, prototypes } from '../data/research';
 import { u } from '../lib/url';
 ---
 <Base title="Research" current="research" theme="light">
@@ -93,24 +93,6 @@ import { u } from '../lib/url';
       </div>
     </section>
   )}
-
-  <section class="wrap sec latest">
-    <div class="sec-head">
-      <h2>Recent experiments</h2>
-      <a class="pill" href={u('/history/')}>View project history</a>
-    </div>
-    <ul class="list">
-      {experiments.map((e) => (
-        <li>
-          <div class="txt">
-            <h3><a href={u(e.link)}>{e.title}</a></h3>
-            <div class="meta"><span>{e.date}</span><span>{e.stage}</span><a href={u(e.link)} tabindex="-1" aria-hidden="true">Learn more ›</a></div>
-          </div>
-          <img class="sq" src={u(e.image)} alt="" loading="lazy" />
-        </li>
-      ))}
-    </ul>
-  </section>
 </Base>
 
 <script>
