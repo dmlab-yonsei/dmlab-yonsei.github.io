@@ -81,5 +81,26 @@
       "image": "/media/research/sq-ladle.jpg",
       "link": "/overview/#stage-2"
     }
-  ]
+  ],
+  "lab": {
+    "heading": "In the lab",
+    "subtitle": "Designs from the simulations, printed and held in the hand.",
+    "photos": [
+      {
+        "image": "/media/lab/lab-printers.jpg",
+        "alt": "Two Bambu Lab 3D printers, an X2D and a P2S, each with an AMS 2 Pro filament unit on top; the P2S is printing white organic forms",
+        "caption": "Our two printers, Bambu Lab X2D and P2S"
+      },
+      {
+        "image": "/media/lab/lab-printing.jpg",
+        "alt": "Close-up of the print head over large white organic shapes held up by tree supports on the build plate",
+        "caption": "Organic forms printing on tree supports"
+      },
+      {
+        "image": "/media/lab/lab-cups.jpg",
+        "alt": "Three faceted white cups standing on the build plate after printing",
+        "caption": "Faceted cup prototypes, fresh off the plate"
+      }
+    ]
+  }
 }

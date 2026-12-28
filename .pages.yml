@@ -263,6 +263,20 @@ content:
           - { name: text, label: 설명, type: text }
           - { name: image, label: 이미지 (16:10), type: image }
           - { name: link, label: 링크, type: string }
+      - name: lab
+        label: In the lab 사진 섹션
+        type: object
+        fields:
+          - { name: heading, label: 제목, type: string }
+          - { name: subtitle, label: 부제, type: string }
+          - name: photos
+            label: 사진 (3장일 때 첫 장이 크게 나와요)
+            type: object
+            list: true
+            fields:
+              - { name: image, label: 사진, type: image }
+              - { name: alt, label: 사진 설명 (스크린리더용), type: string }
+              - { name: caption, label: 캡션, type: string }
       - name: experiments
         label: Recent experiments
         type: object

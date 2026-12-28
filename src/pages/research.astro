@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { page, projects, experiments } from '../data/research';
+import { page, projects, experiments, lab } from '../data/research';
 import { u } from '../lib/url';
 ---
 <Base title="Research" current="research" theme="light">
@@ -40,6 +40,25 @@ import { u } from '../lib/url';
     </div>
   </section>
 
+  {lab.photos.length > 0 && (
+    <section class="wrap sec lab" aria-label={lab.heading || 'In the lab'}>
+      <div class="sec-head">
+        <div>
+          {lab.heading && <h2>{lab.heading}</h2>}
+          {lab.subtitle && <p class="sub">{lab.subtitle}</p>}
+        </div>
+      </div>
+      <div class:list={['gallery', `n${Math.min(lab.photos.length, 3)}`]}>
+        {lab.photos.map((ph) => (
+          <figure>
+            <a href={u(ph.image)} target="_blank" rel="noopener"><img src={u(ph.image)} alt={ph.alt} loading="lazy" decoding="async" /></a>
+            {ph.caption && <figcaption>{ph.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section class="wrap sec latest">
     <div class="sec-head">
       <h2>Recent experiments</h2>
@@ -60,6 +79,20 @@ import { u } from '../lib/url';
 </Base>
 
 <style>
+  .lab { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .gallery { display: grid; gap: clamp(16px, 2vw, 28px); margin-top: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery.n1 { grid-template-columns: minmax(0, 1fr); }
+  .gallery.n3 figure:first-child { grid-column: 1 / -1; }
+  .gallery figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+  .gallery a { display: block; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; background: #f1f3f4; outline: 1px solid var(--line); outline-offset: -1px; }
+  .gallery img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
+  .gallery.n3 figure:first-child img { aspect-ratio: 16 / 8; }
+  .gallery a:hover img { transform: scale(1.02); }
+  .gallery figcaption { margin-top: 10px; color: var(--mut); font-size: 14px; }
+  @media (max-width: 760px) {
+    .gallery, .gallery.n3 { grid-template-columns: minmax(0, 1fr); }
+    .gallery.n3 figure:first-child img { aspect-ratio: 4 / 3; }
+  }
   .hero { text-align: center; padding-block: clamp(56px, 8vw, 110px) clamp(48px, 6vw, 90px); }
   .kicker { display: block; color: var(--txt); font-size: 17px; margin-bottom: 14px; }
   .hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.035em; max-width: 18ch; margin-inline: auto; }
