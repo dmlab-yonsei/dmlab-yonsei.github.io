@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { page, projects, experiments, lab } from '../data/research';
+import { page, projects, experiments, lab, prototypes } from '../data/research';
 import { u } from '../lib/url';
 ---
 <Base title="Research" current="research" theme="light">
@@ -59,6 +59,41 @@ import { u } from '../lib/url';
     </section>
   )}
 
+  {prototypes.items.length > 0 && (
+    <section class="wrap sec protos" aria-label={prototypes.heading || 'Printed prototypes'}>
+      <div class="sec-head">
+        <div>
+          {prototypes.heading && <h2>{prototypes.heading}</h2>}
+          {prototypes.subtitle && <p class="sub">{prototypes.subtitle}</p>}
+        </div>
+      </div>
+      <div class="pgrid">
+        {prototypes.items.map((it) => {
+          const views = [
+            ...it.photos.map((p) => ({ src: p.image, alt: p.alt, label: 'Photo' })),
+            ...(it.model ? [{ src: it.model, alt: `3D model of ${it.name}`, label: '3D model' }] : []),
+          ];
+          return (
+            <article class="proto" data-proto>
+              <div class="main"><img src={u(views[0].src)} alt={views[0].alt} loading="lazy" decoding="async" data-main /></div>
+              {views.length > 1 && (
+                <div class="thumbs" role="group" aria-label={`Views of ${it.name}`}>
+                  {views.map((v, i) => (
+                    <button type="button" class:list={['th', { model: v.label === '3D model' }]} aria-pressed={i === 0 ? 'true' : 'false'} data-src={u(v.src)} data-alt={v.alt} aria-label={`${v.label} ${i + 1}`}>
+                      <img src={u(v.src)} alt="" loading="lazy" decoding="async" />
+                    </button>
+                  ))}
+                </div>
+              )}
+              <h3>{it.name}</h3>
+              <p class="spec">{[it.size, it.file].filter(Boolean).join(' · ')}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
   <section class="wrap sec latest">
     <div class="sec-head">
       <h2>Recent experiments</h2>
@@ -78,7 +113,30 @@ import { u } from '../lib/url';
   </section>
 </Base>
 
+<script>
+  document.querySelectorAll('[data-proto]').forEach((card) => {
+    const main = card.querySelector('[data-main]');
+    card.querySelectorAll('.th').forEach((b) => b.addEventListener('click', () => {
+      main.src = b.dataset.src; main.alt = b.dataset.alt || '';
+      card.querySelectorAll('.th').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  });
+</script>
+
 <style>
+  .protos { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); margin-top: 32px; }
+  .proto .main { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #f1f3f4; outline: 1px solid var(--line); outline-offset: -1px; }
+  .proto .main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .proto .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .proto .th { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: pointer; background: #f1f3f4; outline: 1px solid var(--line); outline-offset: -1px; opacity: .6; transition: opacity .2s; }
+  .proto .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .proto .th:hover, .proto .th[aria-pressed='true'] { opacity: 1; outline: 2px solid var(--ink); outline-offset: -2px; }
+  .proto .th.model { background: #fff; }
+  .proto h3 { margin-top: 14px; font-size: 19px; font-weight: 500; }
+  .proto .spec { margin-top: 4px; color: var(--mut); font-size: 14px; overflow-wrap: anywhere; }
+  @media (max-width: 960px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
   .lab { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
   .gallery { display: grid; gap: clamp(16px, 2vw, 28px); margin-top: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery.n1 { grid-template-columns: minmax(0, 1fr); }

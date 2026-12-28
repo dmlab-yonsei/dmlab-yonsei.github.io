@@ -102,5 +102,119 @@
         "caption": "Faceted cup prototypes, fresh off the plate"
       }
     ]
+  },
+  "prototypes": {
+    "heading": "Printed prototypes",
+    "subtitle": "Six cups printed from their STL models: three faceted vertex cups and three metaball cups, two of them with handles.",
+    "items": [
+      {
+        "name": "Vertex cup, easy",
+        "file": "1_vertex_ha_easy_fixed.stl",
+        "size": "63 × 62 × 94 mm",
+        "model": "/media/prototypes/vertex-easy-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/vertex-easy-1.jpg",
+            "alt": "Faceted white cup, easy version, seen from above at an angle"
+          },
+          {
+            "image": "/media/prototypes/vertex-easy-2.jpg",
+            "alt": "Faceted white cup, easy version, seen from directly above"
+          }
+        ]
+      },
+      {
+        "name": "Vertex cup, mid",
+        "file": "1_vertex_ha_mid_fixed.stl",
+        "size": "66 × 67 × 97 mm",
+        "model": "/media/prototypes/vertex-mid-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/vertex-mid-1.jpg",
+            "alt": "Faceted white cup, mid version, with a slanted rim, seen at an angle"
+          },
+          {
+            "image": "/media/prototypes/vertex-mid-2.jpg",
+            "alt": "Faceted white cup, mid version, seen from directly above"
+          }
+        ]
+      },
+      {
+        "name": "Vertex cup, hard",
+        "file": "1_vertex_ha_hard_fixed.stl",
+        "size": "64 × 69 × 97 mm",
+        "model": "/media/prototypes/vertex-hard-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/vertex-hard-1.jpg",
+            "alt": "Faceted white cup, hard version, with deeper folds, seen at an angle"
+          },
+          {
+            "image": "/media/prototypes/vertex-hard-2.jpg",
+            "alt": "Faceted white cup, hard version, seen from directly above"
+          }
+        ]
+      },
+      {
+        "name": "Metaball cup",
+        "file": "2_metaball_ha.stl",
+        "size": "105 × 120 × 107 mm",
+        "model": "/media/prototypes/metaball-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/metaball-1.jpg",
+            "alt": "White metaball cup held in a hand, seen from above with the support marks on its rim"
+          },
+          {
+            "image": "/media/prototypes/metaball-2.jpg",
+            "alt": "White metaball cup from the side"
+          },
+          {
+            "image": "/media/prototypes/metaball-3.jpg",
+            "alt": "White metaball cup from the side, another angle"
+          }
+        ]
+      },
+      {
+        "name": "Metaball cup, loop handle",
+        "file": "3_metaball_ha_loop_handle.stl",
+        "size": "105 × 163 × 107 mm",
+        "model": "/media/prototypes/metaball-loop-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/metaball-loop-1.jpg",
+            "alt": "White metaball cup with a ring handle, held by the handle, seen from above"
+          },
+          {
+            "image": "/media/prototypes/metaball-loop-2.jpg",
+            "alt": "White metaball cup with a beaded ring handle, side view"
+          },
+          {
+            "image": "/media/prototypes/metaball-loop-3.jpg",
+            "alt": "White metaball cup with a ring handle, seen from the bottom side"
+          }
+        ]
+      },
+      {
+        "name": "Metaball cup, bar handle",
+        "file": "3b_metaball_ha_bar_handle.stl",
+        "size": "105 × 171 × 110 mm",
+        "model": "/media/prototypes/metaball-bar-model.jpg",
+        "photos": [
+          {
+            "image": "/media/prototypes/metaball-bar-1.jpg",
+            "alt": "White metaball cup with a straight bar handle, held by the handle, seen from above"
+          },
+          {
+            "image": "/media/prototypes/metaball-bar-2.jpg",
+            "alt": "White metaball cup with a bar handle, side view"
+          },
+          {
+            "image": "/media/prototypes/metaball-bar-3.jpg",
+            "alt": "White metaball cup with a bar handle, seen from below"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -13,4 +13,13 @@ export const lab = {
   subtitle: lab0.subtitle ?? '',
   photos: ((lab0.photos ?? []) as any[]).filter((x) => x?.image).map((x) => ({ image: x.image as string, alt: (x.alt ?? '') as string, caption: (x.caption ?? '') as string })),
 };
+const pr0 = data.prototypes ?? {};
+export const prototypes = {
+  heading: pr0.heading ?? '',
+  subtitle: pr0.subtitle ?? '',
+  items: ((pr0.items ?? []) as any[]).filter((x) => x && (x.name || x.photos?.length)).map((x) => ({
+    name: (x.name ?? '') as string, file: (x.file ?? '') as string, size: (x.size ?? '') as string, model: (x.model ?? '') as string,
+    photos: ((x.photos ?? []) as any[]).filter((y) => y?.image).map((y) => ({ image: y.image as string, alt: (y.alt ?? '') as string })),
+  })).filter((x) => x.photos.length > 0 || x.model),
+};
 export const experiments = (data.experiments ?? []).filter(Boolean).map(card);
