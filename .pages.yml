@@ -267,6 +267,13 @@ content:
         label: In the lab 사진 섹션
         type: object
         fields:
+          - name: cover
+            label: 제목 위 큰 사진
+            type: object
+            fields:
+              - { name: image, label: 사진, type: image }
+              - { name: alt, label: 사진 설명 (스크린리더용), type: string }
+              - { name: caption, label: 캡션, type: string }
           - { name: heading, label: 제목, type: string }
           - { name: subtitle, label: 부제, type: string }
           - name: photos

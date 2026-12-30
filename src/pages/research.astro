@@ -40,8 +40,14 @@ import { u } from '../lib/url';
     </div>
   </section>
 
-  {lab.photos.length > 0 && (
+  {(lab.photos.length > 0 || lab.cover) && (
     <section class="wrap sec lab" aria-label={lab.heading || 'In the lab'}>
+      {lab.cover && (
+        <figure class="cover">
+          <a href={u(lab.cover.image)} target="_blank" rel="noopener"><img src={u(lab.cover.image)} alt={lab.cover.alt} loading="lazy" decoding="async" /></a>
+          {lab.cover.caption && <figcaption>{lab.cover.caption}</figcaption>}
+        </figure>
+      )}
       <div class="sec-head">
         <div>
           {lab.heading && <h2>{lab.heading}</h2>}
@@ -49,7 +55,7 @@ import { u } from '../lib/url';
         </div>
       </div>
       <div class:list={['gallery', `n${Math.min(lab.photos.length, 3)}`]}>
-        {lab.photos.map((ph) => (
+        {lab.photos.length > 0 && lab.photos.map((ph) => (
           <figure>
             <a href={u(ph.image)} target="_blank" rel="noopener"><img src={u(ph.image)} alt={ph.alt} loading="lazy" decoding="async" /></a>
             {ph.caption && <figcaption>{ph.caption}</figcaption>}
@@ -130,6 +136,10 @@ import { u } from '../lib/url';
   @media (max-width: 960px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
   .lab { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .cover { margin: 0 0 clamp(40px, 5vw, 64px); }
+  .cover a { display: block; border-radius: 16px; overflow: hidden; background: #f1f3f4; }
+  .cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%; }
+  .cover figcaption { margin-top: 10px; color: var(--mut); font-size: 14px; }
   .gallery { display: grid; gap: clamp(16px, 2vw, 28px); margin-top: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery.n1 { grid-template-columns: minmax(0, 1fr); }
   .gallery.n3 figure:first-child { grid-column: 1 / -1; }

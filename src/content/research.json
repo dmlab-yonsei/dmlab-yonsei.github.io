@@ -39,6 +39,11 @@
     }
   ],
   "lab": {
+    "cover": {
+      "image": "/media/lab/lab-meeting.jpg",
+      "alt": "Four lab members around a table with printed vertex and metaball cups; one holds a metaball cup while a slide on learned cup shapes is shown on the screen",
+      "caption": "Reviewing the printed cups at a lab meeting"
+    },
     "heading": "In the lab",
     "subtitle": "Designs from the simulations, printed and held in the hand.",
     "photos": [
