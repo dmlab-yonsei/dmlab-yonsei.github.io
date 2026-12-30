@@ -283,6 +283,13 @@ content:
         fields:
           - { name: heading, label: 제목, type: string }
           - { name: subtitle, label: 부제, type: string }
+          - name: overview
+            label: 전체 모델 이미지 (카드 위)
+            type: object
+            fields:
+              - { name: image, label: 이미지, type: image }
+              - { name: alt, label: 이미지 설명 (스크린리더용), type: string }
+              - { name: caption, label: 캡션, type: string }
           - name: items
             label: 출력물
             type: object

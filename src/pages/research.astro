@@ -67,6 +67,12 @@ import { u } from '../lib/url';
           {prototypes.subtitle && <p class="sub">{prototypes.subtitle}</p>}
         </div>
       </div>
+      {prototypes.overview && (
+        <figure class="stlmap">
+          <a href={u(prototypes.overview.image)} target="_blank" rel="noopener"><img src={u(prototypes.overview.image)} alt={prototypes.overview.alt} loading="lazy" decoding="async" /></a>
+          {prototypes.overview.caption && <figcaption>{prototypes.overview.caption}</figcaption>}
+        </figure>
+      )}
       <div class="pgrid">
         {prototypes.items.map((it) => {
           const views = [
@@ -107,7 +113,11 @@ import { u } from '../lib/url';
 
 <style>
   .protos { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
-  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); margin-top: 32px; }
+  .stlmap { margin: 32px 0 0; }
+  .stlmap a { display: block; border-radius: 16px; overflow: hidden; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+  .stlmap img { display: block; width: 100%; height: auto; }
+  .stlmap figcaption { margin-top: 10px; color: var(--mut); font-size: 14px; }
+  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); }
   .proto .main { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #f1f3f4; outline: 1px solid var(--line); outline-offset: -1px; }
   .proto .main img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .proto .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

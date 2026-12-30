@@ -17,6 +17,7 @@ const pr0 = data.prototypes ?? {};
 export const prototypes = {
   heading: pr0.heading ?? '',
   subtitle: pr0.subtitle ?? '',
+  overview: pr0.overview?.image ? { image: pr0.overview.image as string, alt: (pr0.overview.alt ?? '') as string, caption: (pr0.overview.caption ?? '') as string } : null,
   items: ((pr0.items ?? []) as any[]).filter((x) => x && (x.name || x.photos?.length)).map((x) => ({
     name: (x.name ?? '') as string, file: (x.file ?? '') as string, size: (x.size ?? '') as string, model: (x.model ?? '') as string,
     photos: ((x.photos ?? []) as any[]).filter((y) => y?.image).map((y) => ({ image: y.image as string, alt: (y.alt ?? '') as string })),

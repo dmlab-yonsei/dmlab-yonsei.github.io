@@ -62,6 +62,11 @@
   "prototypes": {
     "heading": "Printed prototypes",
     "subtitle": "Six cups printed from their STL models: three faceted vertex cups and three metaball cups, two of them with handles.",
+    "overview": {
+      "image": "/media/prototypes/stl-overview.jpg",
+      "alt": "Chart of the six STL models with file names and sizes: three faceted vertex cups (easy, mid, hard) and three metaball cups (plain, loop handle, bar handle), each shown from above and from the side",
+      "caption": "The six STL models, from above and from the side. One grid square is 10 mm; supports are not shown."
+    },
     "items": [
       {
         "name": "Vertex cup, easy",
